@@ -3,11 +3,7 @@ using Test
 using Aqua
 
 @testset "SymmetricTermSparsity.jl" begin
-    include("orbit_graph.jl")
-    include("maximum_chordal.jl")
-    include("finite_variables.jl")
-    include("support_extension.jl")
-    include("tsp_graphs.jl")
+    include("core.jl")
     include("relaxations.jl")
     include("sdp_assembly.jl")
     include("bivariate_worker_control.jl")

@@ -34,9 +34,15 @@ jobs:
         with:
           delete-old-caches: 'false'
       - uses: julia-actions/julia-buildpkg@v1
+      # FlagSOS can constrain the versions selected in the full test environment.
+      - name: Test graph algorithms with just the package dependencies
+        if: matrix.version == '1'
+        run: julia --project=. --check-bounds=yes test/core.jl
       - uses: julia-actions/julia-runtest@v1
         with:
           coverage: ${{ matrix.version == '1' }}
+          # Dependabot otherwise forces JET 0.13 even on Julia 1.11.
+          force_latest_compatible_version: ${{ matrix.version == '1' && 'auto' || 'false' }}
       - uses: julia-actions/julia-processcoverage@v1
         if: matrix.version == '1'
       - name: Summarize line coverage

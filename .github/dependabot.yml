@@ -12,3 +12,6 @@ updates:
     directories: ["/", "/test", "/docs", "/experiments"]
     schedule:
       interval: weekly
+    groups:
+      julia:
+        patterns: ["*"]
