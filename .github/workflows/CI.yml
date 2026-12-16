@@ -1,70 +1,92 @@
 name: CI
+
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     tags: ['*']
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 concurrency:
-  # Skip intermediate builds: always.
-  # Cancel intermediate builds: only if it is a pull request build.
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
-    name: Julia ${{ matrix.version }} - ${{ matrix.os }} - ${{ matrix.arch }}
-    runs-on: ${{ matrix.os }}
+    name: Julia ${{ matrix.version == '1' && 'stable' || matrix.version }}
+    runs-on: ubuntu-latest
     timeout-minutes: 60
-    permissions: # needed to allow julia-actions/cache to proactively delete old caches that it has created
-      actions: write
-      contents: read
     strategy:
       fail-fast: false
       matrix:
-        version:
-          - '1.11'
-          - '1'
-        os:
-          - ubuntu-latest
-        arch:
-          - x64
+        version: ['1.11', '1.12', '1']
     steps:
-      - uses: actions/checkout@v6
-      - uses: julia-actions/setup-julia@v2
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
-          arch: ${{ matrix.arch }}
-      - uses: julia-actions/cache@v2
+      - uses: julia-actions/cache@v3
+        with:
+          delete-old-caches: 'false'
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
+        with:
+          coverage: ${{ matrix.version == '1' }}
+      - uses: julia-actions/julia-processcoverage@v1
+        if: matrix.version == '1'
+      - name: Summarize line coverage
+        if: matrix.version == '1'
+        run: |
+          awk -F, '/^DA:/ { total++; covered += ($2 > 0) }
+            END { if (!total) exit 1
+              printf "Line coverage: %.1f%% (%d of %d lines)\n", 100 * covered / total, covered, total
+            }' lcov.info >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: matrix.version == '1'
+        with:
+          name: coverage
+          path: lcov.info
+
   docs:
     name: Documentation
     runs-on: ubuntu-latest
-    permissions:
-      actions: write # needed to allow julia-actions/cache to proactively delete old caches that it has created
-      contents: write
-      statuses: write
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
-      - uses: julia-actions/setup-julia@v2
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v3
         with:
           version: '1'
-      - uses: julia-actions/cache@v2
-      - name: Configure doc environment
-        shell: julia --project=docs --color=yes {0}
+      - uses: julia-actions/cache@v3
+        with:
+          delete-old-caches: 'false'
+      - name: Build manual and run examples
         run: |
-          using Pkg
-          Pkg.instantiate()
-      - uses: julia-actions/julia-buildpkg@v1
-      - uses: julia-actions/julia-docdeploy@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
-      - name: Run doctests
-        shell: julia --project=docs --color=yes {0}
-        run: |
-          using Documenter: DocMeta, doctest
-          using SymmetricTermSparsity
-          DocMeta.setdocmeta!(SymmetricTermSparsity, :DocTestSetup, :(using SymmetricTermSparsity); recursive=true)
-          doctest(SymmetricTermSparsity)
+          julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+          julia --project=docs docs/make.jl
+      - uses: actions/upload-pages-artifact@v5
+        if: github.repository == 'DanielBrosch/SymmetricTermSparsity.jl' && github.ref == 'refs/heads/main'
+        with:
+          path: docs/build
+
+  deploy:
+    name: Publish manual
+    needs: [test, docs]
+    if: github.repository == 'DanielBrosch/SymmetricTermSparsity.jl' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

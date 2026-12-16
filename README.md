@@ -1,5 +1,8 @@
 # SymmetricTermSparsity.jl
 
+[![CI](https://github.com/DanielBrosch/SymmetricTermSparsity.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/DanielBrosch/SymmetricTermSparsity.jl/actions/workflows/CI.yml)
+[Manual and API reference](https://www.danielbrosch.com/SymmetricTermSparsity.jl/)
+
 SymmetricTermSparsity constructs term-sparsity graphs for polynomial optimization problems invariant under permutations of the variables. It represents monomials and edges by their orbits, computes symmetry-preserving chordal extensions, and extracts representatives of the maximal cliques. The optional FlagSOS integration builds and solves the corresponding semidefinite relaxations.
 
 The package accompanies the preprint [*Symmetric Term Sparsity*](https://arxiv.org/abs/2612.15291) by Daniel Brosch and Johannes Schmucker.
@@ -59,14 +62,21 @@ result = solve_relaxation(
 @assert isapprox(result.bound, -1.0; atol=1e-6)
 ```
 
-The result also holds the solver status in `result.status`, the block sizes in `result.blocks`, and the cliques in `result.cliques`. `term_sparsity_cliques` returns these cliques without solving and without FlagSOS. The manual describes the individual steps, which remain available, and the dense relaxation. [Manual](docs/src/index.md)
+The result also holds the solver status in `result.status`, the block sizes in `result.blocks`, and the cliques in `result.cliques`. `term_sparsity_cliques` returns these cliques without solving and without FlagSOS. The [manual](https://www.danielbrosch.com/SymmetricTermSparsity.jl/) describes the individual steps and the dense relaxation.
 
 ## Tests and benchmarks
 
-Run the test suite from the package root. The test environment installs FlagSOS 0.2.
+Run the test suite from the package root. The tests use FlagSOS 0.2 and CSDP and require no MOSEK license.
 
 ```sh
 julia --project=. -e 'using Pkg; Pkg.test()'
+```
+
+To build the manual locally, run the following commands in a clone of the repository and open `docs/build/index.html`.
+
+```sh
+julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+julia --project=docs docs/make.jl
 ```
 
 The structured-versus-random benchmark has its own environment and uses a licensed MOSEK installation. [Benchmark instructions and data provenance](experiments/README.md)

@@ -7,13 +7,9 @@ makedocs(;
     modules=[SymmetricTermSparsity],
     authors="Johannes Schmucker and Daniel Brosch",
     sitename="SymmetricTermSparsity.jl",
-    remotes=nothing,
     format=Documenter.HTML(;
-        edit_link=nothing, repolink="https://github.com/DanielBrosch/SymmetricTermSparsity.jl",
+        edit_link="main",
+        canonical="https://www.danielbrosch.com/SymmetricTermSparsity.jl/",
     ),
     pages=["Manual" => "index.md"],
 )
-
-if get(ENV, "GITHUB_ACTIONS", "false") == "true"
-    deploydocs(; repo="github.com/DanielBrosch/SymmetricTermSparsity.jl", devbranch="main")
-end
