@@ -1,0 +1,31 @@
+[deps]
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+Combinatorics = "861a8166-3701-5b0c-9a16-15d98fcdc6aa"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+FlagSOS = "78b365f2-6d95-4275-8db6-8dceb35a712b"
+JuMP = "4076af6c-e467-56ae-b986-b466b2749572"
+Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
+Memoization = "6fafb56a-5788-4b4e-91ca-c0cea6611c73"
+MosekTools = "1ec41992-ff65-5c91-ac43-2df89e9693a4"
+Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+SymmetricTermSparsity = "01ea52b2-cdb5-4e97-b43e-c3e6fe3dc6ca"
+
+[sources]
+SymmetricTermSparsity = {path = ".."}
+
+[compat]
+CSV = "0.10"
+Combinatorics = "1"
+DataFrames = "1"
+FlagSOS = "0.2"
+JuMP = "1"
+Memoization = "0.2"
+MosekTools = "0.15"
+Plots = "1"
+StatsBase = "0.34"
+SymmetricTermSparsity = "0.1"
+julia = "1.11"

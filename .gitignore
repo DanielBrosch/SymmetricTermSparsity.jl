@@ -1,0 +1,7 @@
+Manifest*.toml
+/docs/build/
+/experiments/bivariate_instances2.csv
+/experiments/bivariate_instances2_*.svg
+*.jl.cov
+*.jl.mem
+.vscode/

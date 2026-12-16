@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+SymmetricTermSparsity = "01ea52b2-cdb5-4e97-b43e-c3e6fe3dc6ca"
+
+[sources]
+SymmetricTermSparsity = {path = ".."}
+
+[compat]
+Documenter = "1"

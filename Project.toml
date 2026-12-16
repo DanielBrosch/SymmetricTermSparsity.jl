@@ -1,0 +1,39 @@
+name = "SymmetricTermSparsity"
+uuid = "01ea52b2-cdb5-4e97-b43e-c3e6fe3dc6ca"
+authors = ["Johannes Schmucker", "Daniel Brosch", "contributors"]
+version = "0.1.0"
+
+[deps]
+AbstractAlgebra = "c3fe647b-3220-5bb0-a1ea-a7954cac585d"
+Combinatorics = "861a8166-3701-5b0c-9a16-15d98fcdc6aa"
+DataStructures = "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8"
+Graphs = "86223c79-3864-5bf0-83f7-82e725a168b6"
+HiGHS = "87dc4568-4c63-4d18-b0c0-bb2238e4078b"
+JuMP = "4076af6c-e467-56ae-b986-b466b2749572"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+MathOptInterface = "b8f27783-ece8-5eb3-8dc8-9495eed66fee"
+Memoization = "6fafb56a-5788-4b4e-91ca-c0cea6611c73"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+
+[weakdeps]
+FlagSOS = "78b365f2-6d95-4275-8db6-8dceb35a712b"
+MosekTools = "1ec41992-ff65-5c91-ac43-2df89e9693a4"
+
+[extensions]
+SymmetricTermSparsityFlagSOSExt = "FlagSOS"
+SymmetricTermSparsityMosekToolsExt = "MosekTools"
+
+[compat]
+AbstractAlgebra = "0.40 - 0.52"
+Combinatorics = "1.0.3"
+DataStructures = "0.18.22"
+FlagSOS = "0.2"
+Graphs = "1.13"
+HiGHS = "1"
+JuMP = "1.29"
+LinearAlgebra = "1.11"
+MathOptInterface = "1.43"
+Memoization = "0.2.2"
+MosekTools = "0.15"
+SparseArrays = "1.11"
+julia = "1.11"
