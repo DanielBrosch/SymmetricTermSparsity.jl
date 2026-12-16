@@ -26,7 +26,7 @@ SymmetricTermSparsityMosekToolsExt = "MosekTools"
 [compat]
 AbstractAlgebra = "0.40 - 0.52"
 Combinatorics = "1.0.3"
-DataStructures = "0.18.22"
+DataStructures = "0.18.22, 0.19"
 FlagSOS = "0.2"
 Graphs = "1.13"
 HiGHS = "1"
